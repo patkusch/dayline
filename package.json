@@ -6,6 +6,7 @@
   "homepage": "https://github.com/patkusch/dayline#readme",
   "bugs": { "url": "https://github.com/patkusch/dayline/issues" },
   "description": "Your day, written up from your Claude Code sessions and git commits. Runs on your machine.",
+  "keywords": ["claude-code", "developer-tools", "git", "standup"],
   "type": "module",
   "bin": { "dayline": "bin/dayline.js" },
   "scripts": { "test": "node --test test/*.test.js" },
