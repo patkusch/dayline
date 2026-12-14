@@ -12,6 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - A long request is cut at 160 characters. A key sitting on that cut could be shown in part. Keys are now hidden before the cut.
 - Keys were hidden in requests and commit messages but not in session titles. They are now hidden there too.
+- `--summarize` without a model name, or together with `--week` or `--json`, was silently ignored. It now says what to change.
 
 ## [0.1.0] - 2026-10-06
 

@@ -17,3 +17,17 @@ test('a key in a session title is hidden', () => {
   const text = page(session('hello', `Try ${FAKE_KEY}`));
   assert.match(text, /Sessions: Try \[hidden\]/);
 });
+
+test('--summarize without a model, or with --week or --json, is refused instead of ignored', () => {
+  const run = (...args) => spawnSync('node', ['bin/dayline.js', '--root', '/no/such/folder', ...args], { encoding: 'utf8' });
+  for (const args of [['--summarize'], ['--summarize', '--no-git']]) {
+    const r = run(...args);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /--summarize needs the name of a model/);
+  }
+  for (const other of ['--week', '--json']) {
+    const r = run(other, '--summarize', 'some-model');
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /--summarize works on one day/);
+  }
+});

@@ -17,7 +17,10 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--week') opt.week = true;
   else if (a === '--no-git') opt.noGit = true;
   else if (a === '--json') opt.json = true;
-  else if (a === '--summarize') opt.model = args[++i];
+  else if (a === '--summarize') {
+    opt.model = args[++i];
+    if (!opt.model || opt.model.startsWith('--')) { console.error('--summarize needs the name of a model, for example --summarize gemma3.'); process.exit(1); }
+  }
   else if (['--day', '--root', '--author', '--project'].includes(a)) opt[a.slice(2)] = args[++i];
   else { console.error(`Unknown option ${a}. Try --help.`); process.exit(1); }
 }
@@ -35,6 +38,7 @@ if (opt.help) {
   dayline --root DIR          where Claude Code keeps sessions (default ~/.claude/projects)`);
   process.exit(0);
 }
+if (opt.model && (opt.week || opt.json)) { console.error('--summarize works on one day as text. Leave out --week and --json.'); process.exit(1); }
 const today = localDay(Date.now());
 const shift = (day, n) => localDay(new Date(`${day}T12:00:00`).getTime() + n * 86400000);
 const from = opt.week ? shift(today, -6) : opt.day || today;
