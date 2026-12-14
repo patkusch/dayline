@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `dayline --version` prints the version.
 - Tests for every kind of secret the redactor hides.
 
+### Fixed
+- A long request is cut at 160 characters. A key sitting on that cut could be shown in part. Keys are now hidden before the cut.
+
 ## [0.1.0] - 2026-10-06
 
 First version. It writes up your day from your Claude Code sessions and git commits, on your own machine.

@@ -51,7 +51,7 @@ export function digest(sessions, { from, to = from, author, withGit = true, maxP
       firstAt: p.times[0],
       lastAt: p.times.at(-1),
       activeMinutes: Math.round(activeMs(p.times) / 60000),
-      requests: p.prompts.slice(0, maxPrompts).map((q) => redact(q.text.replace(/\s+/g, ' ').slice(0, 160))),
+      requests: p.prompts.slice(0, maxPrompts).map((q) => redact(q.text.replace(/\s+/g, ' ')).slice(0, 160)),
       requestCount: p.prompts.length,
       tokens: p.tokens,
       filesChanged: p.files.size,
