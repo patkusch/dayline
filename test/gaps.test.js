@@ -12,3 +12,8 @@ test('a key that sits where a long request is cut is hidden whole, not shown in 
   const text = page(session(`${'x'.repeat(145)} ${FAKE_KEY}`));
   assert.doesNotMatch(text, /ghp_/);
 });
+
+test('a key in a session title is hidden', () => {
+  const text = page(session('hello', `Try ${FAKE_KEY}`));
+  assert.match(text, /Sessions: Try \[hidden\]/);
+});

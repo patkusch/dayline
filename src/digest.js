@@ -47,7 +47,7 @@ export function digest(sessions, { from, to = from, author, withGit = true, maxP
       name: p.name,
       cwd: p.cwd,
       sessions: p.sessions,
-      titles: [...new Set(p.titles)],
+      titles: [...new Set(p.titles.map(redact))],
       firstAt: p.times[0],
       lastAt: p.times.at(-1),
       activeMinutes: Math.round(activeMs(p.times) / 60000),
