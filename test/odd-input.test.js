@@ -1,0 +1,30 @@
+// Mistyped options, clock changes, and secrets written in other ways.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { digest, localDay } from '../src/digest.js';
+import { redact } from '../src/redact.js';
+
+const run = (args, env = {}) => spawnSync('node', ['bin/dayline.js', ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
+
+// A sessions folder holding one request, made today.
+function sessionsToday(t, text) {
+  const root = mkdtempSync(join(tmpdir(), 'dayline-odd-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, 'p'));
+  writeFileSync(join(root, 'p', 'a.jsonl'), JSON.stringify({
+    type: 'user', cwd: join(root, 'shop'), timestamp: new Date().toISOString(), message: { content: text },
+  }) + '\n');
+  return root;
+}
+
+test('an option that needs a value is refused without one', () => {
+  for (const args of [['--day'], ['--project'], ['--author', '--no-git'], ['--root']]) {
+    const r = run(args);
+    assert.equal(r.status, 1, args.join(' '));
+    assert.match(r.stderr, new RegExp(`${args[0]} needs a value`));
+  }
+});

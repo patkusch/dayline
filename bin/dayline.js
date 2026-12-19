@@ -21,7 +21,11 @@ for (let i = 0; i < args.length; i++) {
     opt.model = args[++i];
     if (!opt.model || opt.model.startsWith('--')) { console.error('--summarize needs the name of a model, for example --summarize gemma3.'); process.exit(1); }
   }
-  else if (['--day', '--root', '--author', '--project'].includes(a)) opt[a.slice(2)] = args[++i];
+  else if (['--day', '--root', '--author', '--project'].includes(a)) {
+    const value = args[++i];
+    if (!value || value.startsWith('--')) { console.error(`${a} needs a value. Try --help.`); process.exit(1); }
+    opt[a.slice(2)] = value;
+  }
   else { console.error(`Unknown option ${a}. Try --help.`); process.exit(1); }
 }
 if (opt.help) {
