@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests for every kind of secret the redactor hides.
 
 ### Fixed
+- On the day the clocks go back, work after 11 at night was left out, and in spring the first hour of the next day was counted twice. Days are now as long as they really are.
 - A mistyped `--root` said "Nothing recorded for this period". It now says there is no such folder.
 - `--week --day 2026-10-06` ignored the day and showed the last 7 days. The two together are now refused.
 - A day that does not exist, such as 2026-02-30, said "Nothing recorded", or quietly showed another day. It is now refused.

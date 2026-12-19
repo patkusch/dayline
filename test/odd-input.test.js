@@ -49,3 +49,18 @@ test('a --root that is not there is named, not read as an empty day', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /No folder at \/no\/such\/folder/);
 });
+
+test('a day is as long as it really is when the clocks change', () => {
+  const code = `
+    import { digest } from './src/digest.js';
+    const at = (iso) => ({ t: Date.parse(iso), prompt: 'x', files: [], shell: [], tokens: null });
+    const count = (day, iso) => digest([{ cwd: '/w/shop', events: [at(iso)] }], { from: day, withGit: false }).projects.length;
+    console.log([
+      count('2026-10-25', '2026-10-25T23:30:00Z'), // 25 hours long: 23:30 is still that day
+      count('2026-10-26', '2026-10-25T23:30:00Z'),
+      count('2026-03-29', '2026-03-29T23:30:00Z'), // 23 hours long: 00:30 the next day is not
+      count('2026-03-30', '2026-03-29T23:30:00Z'),
+    ].join(' '));`;
+  const r = spawnSync('node', ['--input-type=module', '-e', code], { encoding: 'utf8', env: { ...process.env, TZ: 'Europe/London' } });
+  assert.equal(r.stdout.trim(), '1 0 0 1', r.stderr);
+});

@@ -2,14 +2,15 @@ import { basename } from 'node:path';
 import { commits } from './git.js';
 import { redact } from './redact.js';
 
-const DAY = 24 * 3600 * 1000;
 const IDLE_MS = 15 * 60 * 1000; // a gap longer than this is a break, not work
 
 export const localDay = (t) => new Date(t).toLocaleDateString('sv'); // YYYY-MM-DD in the local time zone
 
 function dayRange(day) {
-  const start = new Date(`${day}T00:00:00`).getTime();
-  return [start, start + DAY];
+  const start = new Date(`${day}T00:00:00`);
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1); // not "plus 24 hours": a day is 23 or 25 hours long when the clocks change
+  return [start.getTime(), end.getTime()];
 }
 
 // Active time: add up the gaps between events, ignoring breaks.
