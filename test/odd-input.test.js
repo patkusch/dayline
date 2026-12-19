@@ -72,3 +72,11 @@ test('a day is not dropped from the week because of words in a request', (t) => 
   assert.match(r.stdout, /Why does it say Nothing recorded/);
   assert.equal(r.stdout.match(/^### /gm).length, 1);
 });
+
+test('OLLAMA_HOST is read the way Ollama itself reads it', async () => {
+  const { address } = await import('../src/ollama.js');
+  for (const [given, want] of [
+    ['127.0.0.1:11434', 'http://127.0.0.1:11434'], ['0.0.0.0', 'http://localhost:11434'], ['0.0.0.0:9000', 'http://localhost:9000'],
+    ['mybox', 'http://mybox:11434'], ['http://localhost:11434/', 'http://localhost:11434'], ['https://models.example', 'https://models.example'],
+  ]) assert.equal(address(given), want);
+});

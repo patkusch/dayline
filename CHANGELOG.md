@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests for every kind of secret the redactor hides.
 
 ### Fixed
+- With `OLLAMA_HOST` set the way Ollama documents it, such as `127.0.0.1:11434`, `--summarize` could never reach the model.
 - In `--week`, a whole day was left out if any request that day had the words "Nothing recorded" in it.
 - On the day the clocks go back, work after 11 at night was left out, and in spring the first hour of the next day was counted twice. Days are now as long as they really are.
 - A mistyped `--root` said "Nothing recorded for this period". It now says there is no such folder.
