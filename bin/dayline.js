@@ -48,6 +48,7 @@ const shift = (day, n) => localDay(new Date(`${day}T12:00:00`).getTime() + n * 8
 const from = opt.week ? shift(today, -6) : opt.day || today;
 const to = opt.week ? today : opt.day || today;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) { console.error('Use a day like 2026-10-06.'); process.exit(1); }
+if (shift(from, 0) !== from) { console.error(`There is no ${from} in the calendar.`); process.exit(1); }
 
 try {
   const sessions = readSessions(opt.root || defaultRoot());

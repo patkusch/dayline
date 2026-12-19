@@ -28,3 +28,12 @@ test('an option that needs a value is refused without one', () => {
     assert.match(r.stderr, new RegExp(`${args[0]} needs a value`));
   }
 });
+
+test('a day that is not in the calendar is refused', () => {
+  for (const day of ['2026-02-30', '2026-13-01', '2026-00-10']) {
+    const r = run(['--day', day]);
+    assert.equal(r.status, 1, day);
+    assert.match(r.stderr, new RegExp(`There is no ${day} in the calendar`));
+  }
+  assert.equal(run(['--day', '2028-02-29', '--no-git']).status, 0);
+});
