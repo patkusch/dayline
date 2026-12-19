@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { readSessions, defaultRoot } from '../src/sessions.js';
 import { digest, localDay } from '../src/digest.js';
 import { render } from '../src/render.js';
@@ -44,6 +44,7 @@ if (opt.help) {
 }
 if (opt.model && (opt.week || opt.json)) { console.error('--summarize works on one day as text. Leave out --week and --json.'); process.exit(1); }
 if (opt.week && opt.day) { console.error('--week is always the last 7 days, today included. Leave out --day, or leave out --week.'); process.exit(1); }
+if (opt.root && !existsSync(opt.root)) { console.error(`No folder at ${opt.root}.`); process.exit(1); }
 const today = localDay(Date.now());
 const shift = (day, n) => localDay(new Date(`${day}T12:00:00`).getTime() + n * 86400000);
 const from = opt.week ? shift(today, -6) : opt.day || today;

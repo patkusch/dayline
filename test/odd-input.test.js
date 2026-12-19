@@ -43,3 +43,9 @@ test('--day and --week together are refused, because --week always ends today', 
   assert.equal(r.status, 1);
   assert.match(r.stderr, /--week is always the last 7 days/);
 });
+
+test('a --root that is not there is named, not read as an empty day', () => {
+  const r = run(['--root', '/no/such/folder']);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /No folder at \/no\/such\/folder/);
+});
