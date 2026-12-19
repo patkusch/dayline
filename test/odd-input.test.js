@@ -95,3 +95,9 @@ test('Google keys, GitLab tokens and bearer tokens are hidden', () => {
   }
   assert.equal(redact('the bearer of bad news'), 'the bearer of bad news');
 });
+
+test('a password in quotes is hidden, spaces and all', () => {
+  assert.equal(redact('password = "correct horse battery" now'), 'password =[hidden] now');
+  assert.equal(redact('{"password": "hunter22", "user": "pat"}'), '{"password"=[hidden], "user": "pat"}');
+  assert.equal(redact("token: 'abc def'"), 'token=[hidden]');
+});

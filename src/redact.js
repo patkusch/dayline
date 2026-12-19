@@ -10,7 +10,7 @@ const PATTERNS = [
   /\bAKIA[0-9A-Z]{16}\b/g,
   /\bxox[abprs]-[A-Za-z0-9-]{10,}/g,
   /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g,
-  /\b(password|passwd|secret|token|api[_-]?key)\s*[:=]\s*\S+/gi,
+  /\b(password|passwd|secret|token|api[_-]?key)["']?\s*[:=]\s*(?:"[^"]*"|'[^']*'|\S+)/gi,
 ];
 
 export function redact(text) {

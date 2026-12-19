@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests for every kind of secret the redactor hides.
 
 ### Fixed
+- For `password = "two words"` only the first word was hidden, and `"password": "..."` in JSON was not hidden at all. The whole value is now hidden.
 - Google keys, GitLab tokens and "Bearer" tokens were shown as they were. They are now hidden.
 - `--summarize` on a day with nothing recorded asked the model for a standup anyway. It now just says nothing was recorded.
 - With `OLLAMA_HOST` set the way Ollama documents it, such as `127.0.0.1:11434`, `--summarize` could never reach the model.
