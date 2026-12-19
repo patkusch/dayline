@@ -88,3 +88,10 @@ test('an empty day is not sent to the model, which would have to make something 
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /Nothing recorded/);
 });
+
+test('Google keys, GitLab tokens and bearer tokens are hidden', () => {
+  for (const secret of ['AIza' + 'B'.repeat(35), 'glpat-' + 'c'.repeat(20), 'Bearer ' + 'd'.repeat(30)]) {
+    assert.equal(redact(`use ${secret} here`), 'use [hidden] here');
+  }
+  assert.equal(redact('the bearer of bad news'), 'the bearer of bad news');
+});
