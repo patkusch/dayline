@@ -37,3 +37,9 @@ test('a day that is not in the calendar is refused', () => {
   }
   assert.equal(run(['--day', '2028-02-29', '--no-git']).status, 0);
 });
+
+test('--day and --week together are refused, because --week always ends today', () => {
+  const r = run(['--week', '--day', '2026-10-06']);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /--week is always the last 7 days/);
+});

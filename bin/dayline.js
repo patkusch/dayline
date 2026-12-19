@@ -43,6 +43,7 @@ if (opt.help) {
   process.exit(0);
 }
 if (opt.model && (opt.week || opt.json)) { console.error('--summarize works on one day as text. Leave out --week and --json.'); process.exit(1); }
+if (opt.week && opt.day) { console.error('--week is always the last 7 days, today included. Leave out --day, or leave out --week.'); process.exit(1); }
 const today = localDay(Date.now());
 const shift = (day, n) => localDay(new Date(`${day}T12:00:00`).getTime() + n * 86400000);
 const from = opt.week ? shift(today, -6) : opt.day || today;
