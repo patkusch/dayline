@@ -64,3 +64,11 @@ test('a day is as long as it really is when the clocks change', () => {
   const r = spawnSync('node', ['--input-type=module', '-e', code], { encoding: 'utf8', env: { ...process.env, TZ: 'Europe/London' } });
   assert.equal(r.stdout.trim(), '1 0 0 1', r.stderr);
 });
+
+test('a day is not dropped from the week because of words in a request', (t) => {
+  const root = sessionsToday(t, 'Why does it say Nothing recorded?');
+  const r = run(['--week', '--no-git', '--root', root]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Why does it say Nothing recorded/);
+  assert.equal(r.stdout.match(/^### /gm).length, 1);
+});

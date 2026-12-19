@@ -57,10 +57,11 @@ try {
   if (opt.week && !opt.json) {
     const days = [];
     for (let n = 6; n >= 0; n--) days.push(shift(today, -n));
-    const parts = days.map((day) => render(digest(sessions, { from: day, author: opt.author, withGit: !opt.noGit, project: opt.project })));
+    const parts = days.map((day) => digest(sessions, { from: day, author: opt.author, withGit: !opt.noGit, project: opt.project }))
+      .filter((d) => d.projects.length).map(render);
     const all = digest(sessions, { from, to, author: opt.author, withGit: false, project: opt.project });
     const head = `# Week ${from} to ${to}\n\n${all.projects.length} project${all.projects.length === 1 ? '' : 's'}, about ${Math.floor(all.totalMinutes / 60)} h ${all.totalMinutes % 60} min of active work.\n`;
-    console.log([head, ...parts.filter((t) => !/Nothing recorded/.test(t)).map((t) => t.replace(/^# /, '### '))].join('\n'));
+    console.log([head, ...parts.map((t) => t.replace(/^# /, '### '))].join('\n'));
     process.exit(0);
   }
   const d = digest(sessions, { from, to, author: opt.author, withGit: !opt.noGit, project: opt.project });
