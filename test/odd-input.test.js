@@ -80,3 +80,11 @@ test('OLLAMA_HOST is read the way Ollama itself reads it', async () => {
     ['mybox', 'http://mybox:11434'], ['http://localhost:11434/', 'http://localhost:11434'], ['https://models.example', 'https://models.example'],
   ]) assert.equal(address(given), want);
 });
+
+test('an empty day is not sent to the model, which would have to make something up', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'dayline-odd-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const r = run(['--root', root, '--summarize', 'gemma3'], { OLLAMA_HOST: 'http://127.0.0.1:1' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Nothing recorded/);
+});

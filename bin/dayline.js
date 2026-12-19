@@ -67,7 +67,7 @@ try {
   const d = digest(sessions, { from, to, author: opt.author, withGit: !opt.noGit, project: opt.project });
   if (opt.json) { console.log(JSON.stringify(d, null, 2)); process.exit(0); }
   const text = render(d);
-  console.log(opt.model ? await summarize(text, { model: opt.model }) : text);
+  console.log(opt.model && d.projects.length ? await summarize(text, { model: opt.model }) : text);
 } catch (e) {
   console.error(e.message);
   process.exit(1);
